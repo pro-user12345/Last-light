@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LAST LIGHT — Challenge Update</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#071018;--panel:#102832;--muted:#9cbcc7;--accent:#63f1dc;--line:#28616c;--gray:#bfc8ce;--green:#40ce88;--blue:#4c91ff;--purple:#b16cff;--red:#ff687c}body{margin:0;background:radial-gradient(ellipse at top,#102b37,#071018 60%);color:#eaffff;font:15px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}#app{width:min(1100px,100vw);padding:12px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1,h2{color:var(--accent);letter-spacing:3px;margin:4px 0}h1{font-size:23px}h2{font-size:26px}h3{margin:12px 0 6px;color:#d8f9f7}p{margin:10px 0;line-height:1.45}.muted,small{color:var(--muted)}.stats{display:flex;gap:13px;flex-wrap:wrap;font-weight:bold;font-size:13px}.stats span{color:var(--accent)}canvas{display:block;width:100%;height:auto;background:#091722;border:1px solid var(--line);border-radius:12px;touch-action:none;margin-top:10px}#help{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}.overlay{position:fixed;inset:0;background:#02080deb;display:none;place-items:center;padding:14px;z-index:40;overflow:auto}.panel{width:min(920px,96vw);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#142e39,#0b202b);border:1px solid #42d9c6;border-radius:18px;padding:24px;text-align:center;box-shadow:0 0 40px #00e0c522}.panel.narrow{width:min(650px,96vw)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:14px 0}.card,button{background:#153640;color:#efffff;border:1px solid #477b86;border-radius:10px;padding:12px;cursor:pointer;font:inherit}.card:hover,button:hover{background:#245766;border-color:var(--accent)}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.50;cursor:not-allowed}.primary{background:var(--accent);color:#092226;border:1px solid var(--accent);font-weight:900}.primary:hover{background:#a8ffef;color:#092226}.danger{border-color:#a65c65;color:#ffadb7}.card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-height:104px}.card b{font-size:16px;color:#eaffff}.card small{line-height:1.4}.tag{display:inline-block;padding:3px 7px;border-radius:5px;font-size:10px;font-weight:900;letter-spacing:.7px;color:#091722;background:var(--rank,var(--gray))}.gray{--rank:var(--gray)}.green{--rank:var(--green)}.blue{--rank:var(--blue)}.purple{--rank:var(--purple)}.red{--rank:var(--red)}.card[class*="gray"],.card[class*="green"],.card[class*="blue"],.card[class*="purple"],.card[class*="red"]{border-left:3px solid var(--rank)}.selected{outline:2px solid var(--accent);outline-offset:-2px}.headIcon{display:inline-flex;width:43px;height:43px;align-items:center;justify-content:center;border:2px solid var(--rank);border-radius:50%;font-weight:900;font-size:23px;color:var(--rank);background:#0c202d}.headSelect{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;margin:14px 0;background:#0b202b}.headSelect .left{display:flex;gap:12px;align-items:center}.bar{height:8px;border-radius:8px;background:#071018;overflow:hidden}.bar>div{height:100%;background:var(--accent);transition:width .2s}.profile{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;background:#0b202b}.profile .row{font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}.actions button{flex:1;min-width:115px}.tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}.tabs button.active{background:#63f1dc;color:#0b202b;font-weight:bold}.tabs button{flex:1}.skinDot{display:inline-block;width:27px;height:27px;border-radius:50%;border:2px solid white;margin:5px}.legendIcon{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid currentColor;border-radius:8px;font-size:19px;flex-shrink:0}.legendRow{display:flex;gap:10px;align-items:center;text-align:left;padding:9px;border-bottom:1px solid #244451}.legendRow small{display:block}.section{text-align:left;margin-top:16px}.notice{font-size:13px;color:#ffcd82;min-height:18px;margin:6px 0}.pill{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px;color:#ade7de}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;text-align:left}.statgrid>div{background:#0a1d27;border:1px solid var(--line);padding:9px;border-radius:8px}.statgrid strong{display:block;font-size:18px;color:var(--accent)}.topButtons button{padding:7px 10px;font-size:13px}.compact{margin:0}.guideGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px}.guideGrid .card{min-height:0;cursor:default}.guideGrid .card:hover{background:#153640}.empty{color:var(--muted);padding:12px}@media(max-width:650px){.panel{padding:14px}.stats{gap:8px;font-size:11px}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.headSelect{flex-wrap:wrap}h2{font-size:22px}}
+ .prismatic{--rank:#f5bfff}.tag.prismatic{background:linear-gradient(115deg,#90e9ff,#e2aeff,#ffd496,#a5ffcc);color:#172237}.card.prismatic{border-left:3px solid #e7b9ff;background:linear-gradient(130deg,#2a2341,#153640)}.modeCard{min-height:125px}.modeCard strong{font-size:21px;color:var(--accent)}.inventoryRemove{font-size:12px;padding:7px 9px;margin-top:6px;align-self:stretch}.campaignProgress{font-size:13px;color:var(--muted);margin:6px 0}.rankLegend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+/* Mobile-first controls and viewport layout */
+#mobileControls{display:none}
+@media(max-width:800px),(pointer:coarse){
+ html,body{width:100%;min-height:100%;overflow-x:hidden}
+ body{display:block;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ #app{width:100%;max-width:none;padding:8px 8px 12px}
+ header{gap:6px;align-items:flex-start}
+ h1{font-size:19px;letter-spacing:2px}
+ .stats{display:grid;grid-template-columns:repeat(3,auto);gap:4px 10px;font-size:11px}
+ .topButtons{display:flex;gap:5px}
+ .topButtons button{padding:7px 8px;font-size:11px}
+ canvas{width:100%;height:auto;max-height:58dvh;object-fit:contain;margin-top:7px}
+ #help{font-size:10px;line-height:1.35;margin:6px 2px}
+ #mobileControls{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding:9px 4px 4px;max-width:520px;margin:0 auto;touch-action:none;user-select:none}
+ .mobilePad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,45px);gap:5px;justify-content:center}
+ .mobilePad button,.mobileActions button{padding:0;min-width:0;min-height:42px;font-weight:800;touch-action:none;user-select:none}
+ .mobilePad [data-dir="up"]{grid-column:2;grid-row:1}
+ .mobilePad [data-dir="left"]{grid-column:1;grid-row:2}
+ .mobilePad [data-dir="down"]{grid-column:2;grid-row:2}
+ .mobilePad [data-dir="right"]{grid-column:3;grid-row:2}
+ .mobileActions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .mobileActions button{min-height:48px;font-size:12px}
+ #mobileFire{grid-column:1/-1;background:var(--accent);color:#092226;border-color:var(--accent);font-size:15px}
+ .overlay{padding:8px;align-items:center}
+ .panel{width:100%;max-width:650px;max-height:calc(100dvh - 16px);padding:13px;border-radius:14px}
+ .panel h2{font-size:20px;letter-spacing:1.5px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+ .card,button{padding:10px;font-size:13px}
+ .card{min-height:95px}
+ .tabs{gap:5px}
+ .tabs button{padding:8px 5px;font-size:12px}
+ .actions{gap:6px}
+ .actions button{min-width:0}
+ .headSelect{padding:10px}
+}
+@media(max-width:380px){
+ .stats{grid-template-columns:repeat(3,1fr);gap:3px 6px;font-size:10px}
+ .topButtons button{font-size:10px;padding:6px}
+ .mobilePad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,40px)}
+ .mobileActions button{font-size:11px}
+ .cards{grid-template-columns:1fr}
+}
+</style></head><body>
+<div id="app"><header><h1>LAST LIGHT</h1><div class="stats"><div>HP <span id="hp">100</span></div><div><span id="waveLabel">WAVE</span> <span id="wave">1</span></div><div>SCORE <span id="score">0</span></div><div>LVL <span id="level">1</span></div><div>ENERGY <span id="xp">0/5</span></div><div>BOMBS <span id="bombs">1</span></div></div><div class="topButtons"><button id="pauseBtn">⏸ Pause</button> <button id="inventoryBtn">Inventory [I]</button></div></header><canvas id="game" width="960" height="600"></canvas><div id="help">Move with the pad · Tap the game field to aim · FIRE to shoot · BOMB / EMP for abilities</div>
+<div id="mobileControls" aria-label="Mobile game controls">
+  <div class="mobilePad" aria-label="Movement">
+    <button type="button" data-dir="up" aria-label="Move up">▲</button>
+    <button type="button" data-dir="left" aria-label="Move left">◀</button>
+    <button type="button" data-dir="down" aria-label="Move down">▼</button>
+    <button type="button" data-dir="right" aria-label="Move right">▶</button>
+  </div>
+  <div class="mobileActions">
+    <button type="button" id="mobileBomb">BOMB</button>
+    <button type="button" id="mobileEmp">EMP</button>
+    <button type="button" id="mobileFire">FIRE</button>
+  </div>
+</div></div>
+<div class="overlay" id="menu" style="display:grid"><div class="panel narrow"><h2>LAST LIGHT</h2><p class="muted">Survive the waves. Build your arsenal. Defeat the bosses.</p><div id="profile"></div><div id="headSelect"></div><button id="start" class="primary" style="width:100%" onclick="window.lastLightChooseMode && window.lastLightChooseMode()">START RUN</button><div class="actions"><button id="openShop">ARSENAL SHOP</button><button id="openGuide">FIELD GUIDE</button></div><p class="muted">Bosses appear every third wave or stage, plus the final campaign boss. Regular enemies stop spawning during boss encounters.</p></div></div>
+<div class="overlay" id="modeSelect"><div class="panel narrow"><div class="row"><h2>SELECT RUN</h2><button id="closeMode">BACK</button></div><div class="cards"><button class="card modeCard" id="standardMode" onclick="window.lastLightStartRun && window.lastLightStartRun('standard')"><strong>STANDARD</strong><small>100 increasingly difficult levels, unique enemy variants and a final boss.</small><span id="campaignBest" class="pill"></span></button><button class="card modeCard" id="endlessMode" onclick="window.lastLightChooseDifficulty && window.lastLightChooseDifficulty()"><strong>ENDLESS</strong><small>Survive unlimited waves. Choose your difficulty and set a personal record.</small></button></div></div></div>
+<div class="overlay" id="difficulty"><div class="panel"><div class="row"><h2>ENDLESS DIFFICULTY</h2><button id="backDifficulty">BACK</button></div><div id="difficultyCards" class="cards"></div></div></div>
+<div class="overlay" id="upgrade"><div class="panel"><h2>LEVEL UP — PICK ONE</h2><p id="upText" class="muted"></p><p id="upgradeRewardStatus" class="notice" aria-live="polite"></p><div class="cards" id="upCards"></div><button id="reroll" class="primary">REROLL · 1 FREE</button><p id="rerollInfo" class="muted"></p></div></div>
+<div class="overlay" id="bossReward"><div class="panel narrow"><h2>BOSS DEFEATED!</h2><p id="bossRewardStatus" class="notice" aria-live="polite">Choose a chest in 3 seconds.</p><div class="cards"><button id="normal">NORMAL CHEST<br><small>Ranked regular upgrades</small></button><button id="greed">GREED CHEST<br><small>Powerful upgrades with a drawback</small></button></div></div></div>
+<div class="overlay" id="chest"><div class="panel"><h2 id="chestTitle">CHEST</h2><p id="chestDesc" class="muted"></p><p id="chestRewardStatus" class="notice" aria-live="polite"></p><div class="cards" id="chestCards"></div></div></div>
+<div class="overlay" id="shop"><div class="panel"><div class="row"><h2>ARSENAL SHOP</h2><button id="closeShop">BACK</button></div><div id="shopProfile"></div><div class="tabs"><button id="headsTab" class="active">Weapon heads</button><button id="skinsTab">Skins</button></div><div id="shopNotice" class="notice"></div><div class="cards" id="shopCards"></div></div></div>
+<div class="overlay" id="loadout"><div class="panel"><div class="row"><h2>CHOOSE YOUR HEAD</h2><button id="closeLoadout">BACK</button></div><p class="muted">Equip an owned head before starting a run. New heads require account levels and wave credits.</p><div class="cards" id="loadoutCards"></div><button id="loadoutShop">OPEN ARSENAL SHOP</button></div></div>
+<div class="overlay" id="guide"><div class="panel"><div class="row"><h2>FIELD GUIDE</h2><button id="closeGuide">BACK</button></div><div class="tabs"><button id="guideDrops" class="active">Drop icons</button><button id="guideUpgrades">Power-ups</button><button id="guideHeads">Weapons</button></div><div id="guideContent"></div></div></div>
+<div class="overlay" id="pause"><div class="panel narrow"><h2>PAUSED</h2><p class="muted">Your run is frozen.</p><div class="actions"><button class="primary" id="resume">RESUME</button><button id="pauseInventory">INVENTORY</button><button class="danger" id="endRun">END RUN</button></div></div></div>
+<div class="overlay" id="inventory"><div class="panel"><div class="row"><h2>RUN INVENTORY</h2><button id="closeInventory">BACK</button></div><p class="muted">Remove any acquired power-up level for no refund. Consumed healing, bombs and shields are not restored.</p><div id="inventoryContent"></div><div class="actions"><button id="inventoryResume" class="primary">RESUME RUN</button></div></div></div>
+<div class="overlay" id="over"><div class="panel narrow"><h2 id="overTitle">RUN OVER</h2><p id="final"></p><div id="overProfile"></div><div class="actions"><button id="backMenu" class="primary">BACK TO MENU</button></div></div></div>
+<script>
+(()=>{'use strict';
+const c=document.querySelector('canvas'),g=c.getContext('2d'),W=960,H=600,$=id=>document.getElementById(id);
+const RANKS=['gray','green','blue','purple'],RANK_NAMES=['GREY','GREEN','BLUE','PURPLE'],COLORS={gray:'#bfc8ce',green:'#40ce88',blue:'#4c91ff',purple:'#b16cff',red:'#ff687c'};
+const overlays=['menu','modeSelect','difficulty','upgrade','bossReward','chest','shop','loadout','guide','pause','inventory','over'];
+const HEADS=[
+{id:'blaster',name:'Surveyor',type:'Blaster',rank:'gray',unlock:1,cost:0,icon:'●',power:1,interval:12,speed:8.5,pellets:1,spread:0,desc:'Reliable single-shot starter.'},
+{id:'scatter',name:'Scatterjack',type:'Shotgun',rank:'gray',unlock:2,cost:4,icon:'≋',power:.72,interval:29,speed:8,pellets:5,spread:.58,desc:'Five wide-spread pellets. Excellent up close.'},
+{id:'repeater',name:'Hornet',type:'SMG',rank:'green',unlock:3,cost:7,icon:'»',power:.69,interval:18,speed:10,pellets:1,spread:.12,burstCount:3,burstGap:4,desc:'Three quick consecutive rounds per click, with a little spread.'},
+{id:'sniper',name:'Longwatch',type:'Sniper',rank:'green',unlock:4,cost:10,icon:'⊕',power:4.5,interval:35,speed:17,pellets:1,spread:0,pierce:2,desc:'Heavy, fast precision rounds that pierce two extra targets.'},
+{id:'rocket',name:'Blastforge',type:'Rocket launcher',rank:'blue',unlock:5,cost:15,icon:'✷',power:4.5,interval:39,speed:6,pellets:1,spread:0,splash:95,desc:'Slow explosive rockets damage all enemies near impact.'},
+{id:'arc',name:'Stormcoil',type:'Arc caster',rank:'blue',unlock:6,cost:19,icon:'ϟ',power:2.2,interval:19,speed:11,pellets:1,spread:0,chain:3,desc:'Electric shots jump to three additional nearby targets.'},
+{id:'rail',name:'Voidlance',type:'Railgun',rank:'purple',unlock:8,cost:27,icon:'⇶',power:6,interval:32,speed:20,pellets:1,spread:0,pierce:5,desc:'High-energy bolts punch through up to six enemies.'},
+{id:'nova',name:'Supernova',type:'Plasma cannon',rank:'purple',unlock:10,cost:35,icon:'✺',power:2.5,interval:30,speed:9,pellets:3,spread:.26,splash:65,desc:'Three plasma bursts explode on impact. Strong crowd control.'}
+];
+const SKINS=[['default','Survivor','gray',0,'#63f1dc'],['ember','Ember','gray',5,'#ff985e'],['lime','Toxic Lime','green',12,'#a5ef58'],['frost','Frostbyte','green',16,'#8cddff'],['prism','Prism','blue',28,'#a78aff'],['phantom','Phantom Wolf','purple',45,'#d5adff'],['solar','Solar Fox','purple',55,'#ffbf62']];
+function getStorage(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}}
+function setStorage(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
+function rawStorage(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
+function rawSave(key,v){try{localStorage.setItem(key,String(v))}catch{}}
+function posInt(v){return Math.max(0,Math.floor(Number(v)||0))}
+let bank=posInt(rawStorage('llbank',0)),highest=posInt(rawStorage('llhigh',0)),ownedSkins=getStorage('llskins',['default']),skin=rawStorage('llskin','default');
+let saved=getStorage('llArsenalProfile',{});if(!saved||typeof saved!=='object')saved={};
+let account={kills:posInt(saved.kills),bosses:posInt(saved.bosses),waves:posInt(saved.waves),owned:Array.isArray(saved.owned)?saved.owned.filter(id=>HEADS.some(h=>h.id===id)):['blaster'],head:saved.head||'blaster',campaignBest:Math.min(100,posInt(saved.campaignBest)),endlessBest:saved.endlessBest&&typeof saved.endlessBest==='object'?saved.endlessBest:{}};
+if(!account.owned.includes('blaster'))account.owned.push('blaster');if(!account.owned.includes(account.head))account.head='blaster';
+if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.push('default');if(!ownedSkins.includes(skin))skin='default';
+function save(){rawSave('llbank',bank);rawSave('llhigh',highest);setStorage('llskins',ownedSkins);rawSave('llskin',skin);setStorage('llArsenalProfile',account)}
+function accountXP(){return account.kills+account.bosses*35+account.waves*8}
+function accountInfo(){let remaining=accountXP(),lv=1,need=50;while(remaining>=need){remaining-=need;lv++;need=50+(lv-1)*25}return {lv,remaining,need}}
+function headBy(id){return HEADS.find(h=>h.id===id)||HEADS[0]}
+const DIFFICULTIES={easy:{name:'Easy',hp:.82,speed:.88,spawn:1.18,hit:.75,boss:.85,desc:'More room to learn; slower, lighter enemies.'},normal:{name:'Normal',hp:1,speed:1,spawn:1,hit:1,boss:1,desc:'Balanced survival challenge.'},hard:{name:'Hard',hp:1.28,speed:1.15,spawn:.82,hit:1.25,boss:1.2,desc:'More durable enemies, faster spawns and stronger attacks.'},extreme:{name:'Extreme',hp:1.65,speed:1.33,spawn:.64,hit:1.6,boss:1.5,desc:'Relentless pressure and punishing bosses.'}};
+const ZONES=['Outskirts','Glassworks','Ash District','Iron Ruins','Static Lab','Crimson Vault','Deep Reactor','Neon Wastes','Void Gate','Last Citadel'];
+const ENEMY_TYPES=[
+{name:'Stalker',shape:0,r:12,hp:1,speed:1.05},{name:'Runner',shape:1,r:11,hp:.85,speed:1.40},{name:'Bulwark',shape:2,r:18,hp:1.65,speed:.73},{name:'Skitter',shape:3,r:13,hp:1.05,speed:1.12},{name:'Sentinel',shape:4,r:15,hp:1.20,speed:.88},{name:'Ravager',shape:5,r:16,hp:1.40,speed:1.10}
+];
+let gameMode='endless',difficulty='normal',stageSpawned=0,stageBossCleared=false,rerolls=1,lastOffer=[],prismUnlocked=false,singleAcquired=new Set(),shieldSources=[],coreBonus=0,autoWait=0,burstRemaining=0,burstTimer=0,burstSpacing=0;
+let mode='menu',shopTab='heads',guideTab='drops',inventoryBack='run',shopBack='menu',keys={},mouse={x:650,y:300,down:false},last=0;
+let p,foes=[],shots=[],red=[],orbs=[],fx=[],boss=null,runHead=HEADS[0],score=0,wave=1,level=1,xp=0,need=5,damage=1,rateBoost=0,fire=0,spd=3.1,maxhp=100,bombs=1,bombMax=1,bombTimer=0,bombWait=240,bombBonus=0,empTimer=0,empWait=480,empDmg=8,homing=0,pierce=0,magnet=0,shield=0,rarity=0,spawn=0,waveTime=0,greedXP=false,spawnExtra=0,overdrive=0,frost=0,regen=0,velocityBoost=0,critChance=0,extraPellets=0,upgradeLevels={},dropCounts={},pendingUpgrades=0,bossRewardRank=0,runKills=0,runBosses=0,runWaves=0,runEnded=false;
+const U={
+gray:[['Power Shot','Damage +1',()=>damage++],['Rapid Fire','Fire interval −1',()=>rateBoost++],['Bomb Stock','Gain 1 bomb and +1 capacity',()=>{bombMax++;bombs++}],['EMP Charge','EMP damage +5',()=>empDmg+=5],['Quick EMP','EMP cooldown −40',()=>empWait=Math.max(90,empWait-40)],['Swift Movement','Move 12% faster',()=>spd*=1.12],['Accelerated Rounds','Projectile speed +15%',()=>velocityBoost+=.15],['Reinforced Suit','Heal 20 and max HP +10',()=>{maxhp+=10;p.hp=Math.min(maxhp,p.hp+20)}]],
+green:[['Homing Shots','Shots lock onto enemies inside the red aiming cone; also +1 damage',()=>{homing=1;damage++}],['Bomb Mk II','Bomb damage +18; capacity +1',()=>{bombBonus+=18;bombMax++;bombs++}],['EMP Surge','EMP damage +10; cooldown −45',()=>{empDmg+=10;empWait=Math.max(80,empWait-45)}],['Energy Magnet','Collect energy from 70 farther away',()=>magnet+=70],['Piercing Rounds','Shots pierce two extra enemies (non-explosive)',()=>pierce+=2],['Rear Shield','Gain one protective shield charge',()=>shield++],['Recovery System','Recover 1.2 HP per second',()=>regen+=1.2]],
+blue:[['Homing Overdrive','Cone-limited homing shots +2 damage',()=>{homing=1;damage+=2}],['Cluster Bomb','Bomb damage +20; cooldown −30',()=>{bombBonus+=20;bombWait=Math.max(75,bombWait-30)}],['EMP Overload','EMP damage +20; cooldown −70',()=>{empDmg+=20;empWait=Math.max(65,empWait-70)}],['Aegis','Gain a shield charge and +15 max HP',()=>{shield++;maxhp+=15;p.hp=Math.min(maxhp,p.hp+15)}],['Rift Fire','Damage +3 and projectile speed +10%',()=>{}],['Critical Focus','10% extra chance to deal double shot damage (max 60%)',()=>critChance=Math.min(.6,critChance+.1)]],
+purple:[['Singularity','Cone-limited homing, damage +5 and piercing +2',()=>{homing=1;damage+=5;pierce+=2}],['Doom Bomb','Bomb damage +40 and +2 bombs',()=>{bombBonus+=40;bombMax+=2;bombs+=2}],['EMP Cataclysm','EMP damage +40; cooldown −120',()=>{empDmg+=40;empWait=Math.max(40,empWait-120)}],['Eternal Aegis','Shield charge and +35 max HP',()=>{shield++;maxhp+=35;p.hp=Math.min(maxhp,p.hp+35)}],['Twin Shot','Fire one additional projectile per attack',()=>extraPellets++]],
+greed:[['Greed: Trigger Finger','Fire interval −2, damage −1 (min. 1). Single level.',()=>{}],['Greed: Bounty','Double energy; enemies spawn faster',()=>{greedXP=true;spawnExtra+=.55}],['Greed: Glass Cannon','Damage +6, max HP −25',()=>{damage+=6;maxhp=Math.max(35,maxhp-25);p.hp=Math.min(p.hp,maxhp)}],['Greed: Volatile','Bomb damage +40, bomb cooldown +60',()=>{bombBonus+=40;bombWait+=60}]],
+prismatic:[['Sustained Fire','Hold mouse or Space to fire automatically at a 35% longer firing interval. Single level. Only unlocked by a Prismatic Shard.',()=>{}]]
+};
+const SINGLE=new Set(['Greed: Trigger Finger','Sustained Fire']);
+const count=n=>upgradeLevels[n]||0;
+function addShield(source){shieldSources.push(source);shield=shieldSources.length}
+function recomputeStats(){
+ const n=count,lvl=level-1;
+ damage=Math.max(1,1+coreBonus+n('Power Shot')+n('Homing Shots')+2*n('Homing Overdrive')+3*n('Rift Fire')+5*n('Singularity')+6*n('Greed: Glass Cannon')-n('Greed: Trigger Finger'));
+ rateBoost=n('Rapid Fire')+2*n('Greed: Trigger Finger');
+ spd=3.1*Math.pow(1.12,n('Swift Movement'));
+ maxhp=Math.max(35,100+10*n('Reinforced Suit')+15*n('Aegis')+35*n('Eternal Aegis')-25*n('Greed: Glass Cannon'));
+ bombMax=1+lvl+n('Bomb Stock')+n('Bomb Mk II')+2*n('Doom Bomb');
+ bombBonus=18*n('Bomb Mk II')+20*n('Cluster Bomb')+40*n('Doom Bomb')+40*n('Greed: Volatile');
+ bombWait=Math.max(n('Cluster Bomb')?75:90,240-8*lvl-30*n('Cluster Bomb'))+60*n('Greed: Volatile');
+ empDmg=8+2*lvl+5*n('EMP Charge')+10*n('EMP Surge')+20*n('EMP Overload')+40*n('EMP Cataclysm');
+ const empFloor=n('EMP Cataclysm')?40:n('EMP Overload')?65:n('EMP Surge')?80:n('Quick EMP')?90:110;
+ empWait=Math.max(empFloor,480-14*lvl-40*n('Quick EMP')-45*n('EMP Surge')-70*n('EMP Overload')-120*n('EMP Cataclysm'));
+ homing=Number(n('Homing Shots')+n('Homing Overdrive')+n('Singularity')>0);
+ pierce=2*(n('Piercing Rounds')+n('Singularity'));magnet=70*n('Energy Magnet');
+ greedXP=n('Greed: Bounty')>0;spawnExtra=.55*n('Greed: Bounty');
+ regen=1.2*n('Recovery System');velocityBoost=.15*n('Accelerated Rounds')+.1*n('Rift Fire');critChance=Math.min(.6,.1*n('Critical Focus'));extraPellets=n('Twin Shot');
+ rarity=Math.min(3,n('Rarity Key'));p.hp=Math.min(p.hp,maxhp);bombs=Math.min(bombs,bombMax);
+}
+function availableUpgrade(name){return !SINGLE.has(name)||!singleAcquired.has(name)}
+function acquireUpgrade(name){
+ if(!availableUpgrade(name)||(name==='Sustained Fire'&&!prismUnlocked))return false;
+ const oldBombMax=bombMax;upgradeLevels[name]=count(name)+1;if(SINGLE.has(name))singleAcquired.add(name);
+ recomputeStats();
+ if(bombMax>oldBombMax)bombs=Math.min(bombMax,bombs+bombMax-oldBombMax);
+ if(name==='Reinforced Suit')p.hp=Math.min(maxhp,p.hp+20);
+ if(name==='Aegis')p.hp=Math.min(maxhp,p.hp+15);
+ if(name==='Eternal Aegis')p.hp=Math.min(maxhp,p.hp+35);
+ if(['Rear Shield','Aegis','Eternal Aegis'].includes(name))addShield(name);
+ ui();return true;
+}
+function removeUpgrade(name){
+ if(!count(name))return false;
+ upgradeLevels[name]--;if(!upgradeLevels[name])delete upgradeLevels[name];
+ const idx=shieldSources.lastIndexOf(name);if(idx>=0)shieldSources.splice(idx,1);shield=shieldSources.length;
+ recomputeStats();ui();return true;
+}
+for(const list of Object.values(U))for(const o of list)o[2]=()=>acquireUpgrade(o[0]);
+
+const DROPS={
+xp:{name:'Energy',icon:'◆',color:'#5bffae',rank:'gray',desc:'Collect to level up and choose one power-up.'},
+shield:{name:'Shield',icon:'⬡',color:'#b8f5ff',rank:'green',chance:.018,desc:'Absorbs one incoming hit. Charges stack.',apply:()=>addShield('Shield drop')},
+heal:{name:'Medkit',icon:'+',color:'#ff8d9f',rank:'green',chance:.022,desc:'Immediately restores 25 HP.',apply:()=>p.hp=Math.min(maxhp,p.hp+25)},
+bomb:{name:'Bomb Cache',icon:'●',color:'#ffcc70',rank:'blue',chance:.014,desc:'Refills one bomb; at full stock, clears bomb cooldown.',apply:()=>{if(bombs<bombMax)bombs++;else bombTimer=0}},
+overdrive:{name:'Overdrive',icon:'ϟ',color:'#8de1ff',rank:'blue',chance:.012,desc:'50% shorter shot interval for 10 seconds.',apply:()=>overdrive+=600},
+frost:{name:'Cryo Field',icon:'❄',color:'#9eb5ff',rank:'blue',chance:.009,desc:'Enemies and boss projectiles move 50% slower for 8 seconds.',apply:()=>frost+=480},
+core:{name:'Power Core',icon:'✦',color:'#e4a4ff',rank:'purple',chance:.004,desc:'Permanently adds +1 damage for the current run.',apply:()=>{coreBonus++;recomputeStats()}},
+prism:{name:'Prismatic Shard',icon:'✧',color:'#f5bfff',rank:'prismatic',chance:.001,desc:'Unlocks a rare chance to choose Sustained Fire at future level-ups in this run. Does not grant automatic fire.',apply:()=>{prismUnlocked=true}}
+};
+// A real-time input lock, independent of the frozen gameplay simulation.
+let rewardUnlockAt=0;
+const BOSS_REWARD_DELAY=3000,CHEST_PERK_DELAY=1000,ENERGY_UPGRADE_DELAY=2000;
+function rewardLocked(){return (mode==='bossReward'||mode==='chest'||mode==='upgrade')&&performance.now()<rewardUnlockAt}
+function refreshRewardLock(){
+ if(mode!=='bossReward'&&mode!=='chest'&&mode!=='upgrade')return;
+ const remaining=Math.max(0,rewardUnlockAt-performance.now()),locked=remaining>0,seconds=Math.ceil(remaining/1000);
+ const status=mode==='bossReward'?$('bossRewardStatus'):mode==='chest'?$('chestRewardStatus'):$('upgradeRewardStatus');
+ const message=locked?(mode==='bossReward'?'Choose a chest in ':'Choose a power-up in ')+seconds+(seconds===1?' second.':' seconds.'):(mode==='bossReward'?'Choose a chest.':'Choose one power-up.');
+ if(status.textContent!==message)status.textContent=message;
+ if(mode==='bossReward'){$('normal').disabled=locked;$('greed').disabled=locked}
+ else if(mode==='chest')for(const b of $('chestCards').children)b.disabled=locked;
+ else{for(const b of $('upCards').children)b.disabled=locked;$('reroll').disabled=locked||rerolls<=0}
+}
+function show(id){for(const k of overlays)$(k).style.display=k===id?'grid':'none';mode=id;mouse.down=false;keys={};rewardUnlockAt=id==='bossReward'?performance.now()+BOSS_REWARD_DELAY:id==='chest'?performance.now()+CHEST_PERK_DELAY:id==='upgrade'?performance.now()+ENERGY_UPGRADE_DELAY:0;refreshRewardLock();syncButtons()}
+function syncButtons(){$('pauseBtn').disabled=mode!=='run';$('inventoryBtn').disabled=mode!=='run'}
+function run(){show('run');last=performance.now()}
+function ui(){$('hp').textContent=Math.ceil(Math.max(0,p.hp))+'/'+maxhp;$('waveLabel').textContent=gameMode==='standard'?'STAGE':'WAVE';$('wave').textContent=wave+(gameMode==='standard'?'/100':'')+(boss?' • BOSS':'');$('score').textContent=score;$('level').textContent=level;$('xp').textContent=xp+'/'+need;$('bombs').textContent=bombs+'/'+bombMax}
+function reset(){p={x:W/2,y:H/2,r:14,hp:100,inv:0};foes=[];shots=[];red=[];orbs=[];fx=[];boss=null;runHead=headBy(account.head);score=0;wave=1;level=1;xp=0;need=5;damage=1;rateBoost=0;fire=0;spd=3.1;maxhp=100;bombs=1;bombMax=1;bombTimer=0;bombWait=240;bombBonus=0;empTimer=0;empWait=480;empDmg=8;homing=0;pierce=0;magnet=0;shield=0;rarity=0;spawn=0;waveTime=0;greedXP=false;spawnExtra=0;overdrive=0;frost=0;regen=0;velocityBoost=0;critChance=0;extraPellets=0;upgradeLevels={};dropCounts={};pendingUpgrades=0;bossRewardRank=0;runKills=0;runBosses=0;runWaves=0;runEnded=false;stageSpawned=0;stageBossCleared=false;rerolls=1;lastOffer=[];prismUnlocked=false;singleAcquired=new Set();shieldSources=[];coreBonus=0;autoWait=0;burstRemaining=0;burstTimer=0;burstSpacing=0;ui()}
+function burst(x,y,col,n=12){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,v=Math.random()*4+1;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:30,col})}}
+function drop(x,y,type='xp'){orbs.push({x,y,type,r:type==='xp'?6:11,attracted:type==='xp'&&!!boss})}
+function waveRank(){return wave>=13?3:wave>=9?2:wave>=5?1:0}
+function difficultySpec(){return DIFFICULTIES[gameMode==='standard'?'normal':difficulty]||DIFFICULTIES.normal}
+function zoneName(){return ZONES[Math.min(9,Math.floor((wave-1)/10))]}
+function isBossStage(stage=wave){return stage%3===0||(gameMode==='standard'&&stage===100)}
+function stageQuota(stage=wave){return Math.min(26,7+Math.floor((stage-1)*.24))}
+function attackPower(){return damage*runHead.power*(1+.65*(runHead.pellets+extraPellets-1))}
+function scaledHealth(base,isBoss=false){
+ const d=difficultySpec(),power=attackPower(),scale=isBoss?(26+Math.min(34,wave*.22)):(1.75+Math.min(1.5,wave*.018));
+ return Math.ceil((base+Math.max(0,power-1)*scale)*d.hp*(isBoss?d.boss:1));
+}
+function refreshEnemyHealth(){
+ for(const e of allTargets()){
+  if(!e.baseHP||e.hp<=0)continue;
+  const target=scaledHealth(e.baseHP,e===boss);
+  if(target>e.max){e.hp+=target-e.max;e.max=target}
+ }
+}
+function spawnEnemy(){
+ if(boss)return;
+ let side=Math.floor(Math.random()*4),x=side===0?Math.random()*W:side===1?W:side===2?Math.random()*W:0,y=side===0?0:side===1?Math.random()*H:side===2?H:Math.random()*H,t=waveRank();
+ let type=gameMode==='standard'?ENEMY_TYPES[(wave-1+(stageSpawned%3===2&&wave>4?2:0))%ENEMY_TYPES.length]:ENEMY_TYPES[wave<4?0:Math.floor(Math.random()*Math.min(ENEMY_TYPES.length,1+Math.floor(wave/3)))];
+ const variant=gameMode==='standard'?wave:Math.min(wave,100),hue=(variant*47+type.shape*19)%360;
+ const base=(3+wave*.31+[0,1,2,4][t])*type.hp,hp=scaledHealth(base);
+ foes.push({x,y,r:type.r,hp,max:hp,baseHP:base,speed:Math.min(3.45,type.speed*(1+wave*.012))*difficultySpec().speed,col:gameMode==='standard'?'hsl('+hue+',68%,63%)':COLORS[RANKS[t]],dead:false,kind:type.shape,variant,clock:Math.random()*80,attack:0});
+ if(gameMode==='standard')stageSpawned++;
+}
+function bossSpawn(){
+ let base=130+wave*25,hp=scaledHealth(base,true);
+ boss={x:W/2,y:H/2,r:34+Math.min(10,Math.floor(wave/10)),hp,max:hp,baseHP:base,t:0,fire:0,rank:waveRank(),variant:wave};spawn=0;
+ for(const o of orbs)if(o.type==='xp')o.attracted=true;burst(boss.x,boss.y,'#ff536c',25)
+}
+function advanceCampaign(){
+ if(gameMode!=='standard'||runEnded)return;
+ runWaves++;account.waves++;account.campaignBest=Math.max(account.campaignBest,wave);save();
+ if(wave>=100){finishRun(true);return}
+ wave++;stageSpawned=0;stageBossCleared=false;waveTime=0;spawn=0;highest=Math.max(highest,wave);
+ if(isBossStage())bossSpawn();ui()
+}
+function nearest(x,y,excluded=new Set(),range=Infinity){let target=null,best=range;for(let e of [...foes,...(boss?[boss]:[])]){if(e.hp<=0||e.dead||excluded.has(e))continue;let d=Math.hypot(e.x-x,e.y-y);if(d<best){best=d;target=e}}return target}
+// Homing uses the same circular sector for targeting and the visible aiming overlay.
+const HOMING_HALF_ANGLE=Math.PI/6,HOMING_RANGE=420;
+function aimAngle(){return Math.atan2(mouse.y-p.y,mouse.x-p.x)}
+function inHomingCone(e,a=aimAngle()){
+  if(!e||e.hp<=0||e.dead)return false;
+  const dx=e.x-p.x,dy=e.y-p.y,dist=Math.hypot(dx,dy),r=e.r;
+  // A circle touching the origin, interior, arc, or either radial edge overlaps the sector.
+  if(dist<=r)return true;
+  if(dist>HOMING_RANGE+r)return false;
+  const cos=Math.cos(a),sin=Math.sin(a),x=dx*cos+dy*sin,y=dy*cos-dx*sin;
+  const halfCos=Math.cos(HOMING_HALF_ANGLE),halfSin=Math.sin(HOMING_HALF_ANGLE);
+  if(x>=0&&Math.abs(y)<=x*Math.tan(HOMING_HALF_ANGLE))return true;
+  const side=y<0?-1:1;
+  const ex=halfCos*HOMING_RANGE,ey=side*halfSin*HOMING_RANGE;
+  const t=Math.max(0,Math.min(1,(x*ex+y*ey)/(HOMING_RANGE*HOMING_RANGE)));
+  return Math.hypot(x-ex*t,y-ey*t)<=r;
+}
+function homingTarget(a){
+  let target=null,best=Infinity;
+  for(const e of allTargets())if(inHomingCone(e,a)){
+    const d=Math.hypot(e.x-p.x,e.y-p.y);
+    if(d<best){best=d;target=e}
+  }
+  return target;
+}
+function steerHoming(b,a){
+  const t=b.target;
+  if(!t)return;
+  // Once a projectile loses its original lock it coasts, never acquiring another enemy.
+  if(!homing||!inHomingCone(t,a)||b.hits.has(t)||!(t===boss||foes.includes(t))){b.target=null;return}
+  const dx=t.x-b.x,dy=t.y-b.y,dist=Math.hypot(dx,dy);
+  if(dist>1e-8){b.vx=dx/dist*b.speed;b.vy=dy/dist*b.speed}
+}
+function drawHomingCone(){
+  if(!homing)return;
+  const a=aimAngle(),left=a-HOMING_HALF_ANGLE,right=a+HOMING_HALF_ANGLE;
+  g.save();g.globalAlpha=1;g.shadowBlur=0;
+  g.beginPath();g.moveTo(p.x,p.y);g.arc(p.x,p.y,HOMING_RANGE,left,right);g.closePath();
+  g.fillStyle='rgba(255,55,75,0.12)';g.fill();
+  g.strokeStyle='rgba(255,103,120,0.55)';g.lineWidth=1.5;g.setLineDash([8,7]);g.stroke();
+  g.restore();
+}
+function shotInterval(automatic=false){return Math.max(2,runHead.interval-rateBoost)*(overdrive>0?.5:1)*(automatic?1.35:1)}
+function emitRound(){const aim=aimAngle(),t=homing?homingTarget(aim):null,a=t?Math.atan2(t.y-p.y,t.x-p.x):aim;const pellets=runHead.pellets+extraPellets,speed=runHead.speed*(1+velocityBoost);for(let i=0;i<pellets;i++){const spread=pellets>1?Math.max(runHead.spread,.16)*(i/(pellets-1)-.5):(Math.random()-.5)*runHead.spread,angle=a+spread;shots.push({x:p.x+Math.cos(angle)*p.r,y:p.y+Math.sin(angle)*p.r,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,speed,pierce:(runHead.pierce||0)+pierce,splash:runHead.splash||0,chain:runHead.chain||0,dmg:Math.max(.1,damage*runHead.power)*(Math.random()<critChance?2:1),r:runHead.splash?6:runHead.type==='Sniper'||runHead.type==='Railgun'?3:4,dead:false,hits:new Set(),target:t})}}
+function shoot(automatic=false){
+ if(fire>0||burstRemaining>0||(automatic&&(!count('Sustained Fire')||autoWait>0)))return false;
+ const rounds=runHead.burstCount||1,interval=shotInterval();
+ emitRound();fire=interval;autoWait=shotInterval(true);
+ burstRemaining=rounds-1;burstSpacing=rounds>1?Math.min(runHead.burstGap,interval/rounds):0;burstTimer=burstSpacing;
+ return true
+}
+function tickBurst(dt){
+ if(!burstRemaining)return;
+ burstTimer-=dt;
+ while(burstRemaining>0&&burstTimer<=1e-8){emitRound();burstRemaining--;burstTimer+=burstSpacing}
+}
+function kill(e){score+=10;runKills++;account.kills++;save();drop(e.x,e.y);let roll=Math.random();for(const [id,d] of Object.entries(DROPS)){if(!d.chance)continue;if(roll<d.chance){if(id!=='prism'||!prismUnlocked)drop(e.x,e.y,id);break}roll-=d.chance}burst(e.x,e.y,e.col)}
+function cleanFoes(){foes=foes.filter(e=>{if(e.dead||e.hp<=0){kill(e);return false}return true})}
+function xpGain(){xp+=greedXP?2:1;while(xp>=need){xp-=need;level++;need+=2;recomputeStats();bombs=Math.min(bombMax,bombs+1);pendingUpgrades++}}
+function rarityRoll(){let r=Math.random(),w=rarity===0?[.72,.22,.06,0]:rarity===1?[.52,.3,.15,.03]:rarity===2?[.4,.28,.22,.1]:[.34,.27,.24,.15],s=0;for(let i=0;i<=rarity;i++){s+=w[i];if(r<s)return i}return rarity}
+function chooseRandom(list,n){let a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function afterReward(){ui();if(pendingUpgrades>0){rerolls=1;lastOffer=[];levelChoice()}else{if(stageBossCleared){advanceCampaign();if(runEnded)return}run()}}
+function cardsInto(id,list,rank,onDone){
+ const box=$(id);box.innerHTML='';
+ for(const o of list){let b=document.createElement('button');b.className='card '+rank;
+ b.innerHTML='<span class="tag '+rank+'">'+(rank==='red'?'GREED':rank.toUpperCase())+'</span><b>'+o[0]+'</b><small>'+o[1]+'</small><small>'+(SINGLE.has(o[0])?'Single level':'Current level: '+count(o[0])+' → '+(count(o[0])+1))+'</small>';
+ b.onclick=()=>{if(b.disabled||rewardLocked()||(id==='chestCards'?mode!=='chest':mode!=='upgrade'))return;b.disabled=true;if(acquireUpgrade(o[0]))onDone()};box.appendChild(b)}
+}
+function levelChoice(isReroll=false){
+ if(pendingUpgrades<=0){run();return}
+ show('upgrade');let rank=RANKS[rarityRoll()],pool=U[rank].filter(o=>availableUpgrade(o[0])),list=chooseRandom(pool,3);
+ if(isReroll&&pool.length>3&&list.every(o=>lastOffer.includes(o[0]))){const fresh=pool.find(o=>!lastOffer.includes(o[0]));if(fresh)list[list.length-1]=fresh}
+ lastOffer=list.map(o=>o[0]);$('upText').textContent='Choose one upgrade. '+pendingUpgrades+' choice'+(pendingUpgrades===1?'':'s')+' available.';
+ $('reroll').disabled=rerolls<=0;$('reroll').textContent=rerolls?'REROLL · 1 FREE':'REROLL USED';$('rerollInfo').textContent='One free reroll per energy level-up. The old choices are discarded.';
+ const done=()=>{pendingUpgrades--;afterReward()};cardsInto('upCards',list,rank,done);
+ if(rarity<3&&Math.random()<.13){let b=document.createElement('button'),newRank=RANKS[rarity+1];b.className='card '+newRank;b.innerHTML='<span class="tag '+newRank+'">'+newRank.toUpperCase()+'</span><b>RARITY KEY</b><small>Unlock '+newRank+' upgrades in future level-ups.</small>';b.onclick=()=>{if(b.disabled||mode!=='upgrade'||rewardLocked())return;b.disabled=true;acquireUpgrade('Rarity Key');done()};$('upCards').appendChild(b)}
+ if(prismUnlocked&&availableUpgrade('Sustained Fire')&&Math.random()<.05){let b=document.createElement('button');b.className='card prismatic';b.innerHTML='<span class="tag prismatic">PRISMATIC</span><b>SUSTAINED FIRE</b><small>Hold to shoot at a 35% longer firing interval; single level.</small>';b.onclick=()=>{if(b.disabled||mode!=='upgrade'||rewardLocked())return;b.disabled=true;if(acquireUpgrade('Sustained Fire'))done()};$('upCards').appendChild(b)}
+ refreshRewardLock();
+}
+function rerollChoice(){if(mode!=='upgrade'||rerolls<=0||rewardLocked())return;rerolls--;levelChoice(true)}
+function bossChest(isGreed){if(mode!=='bossReward'||rewardLocked())return;show('chest');const rank=isGreed?'red':RANKS[bossRewardRank],pool=(isGreed?U.greed:U[rank]).filter(o=>availableUpgrade(o[0]));$('chestTitle').textContent=isGreed?'GREED CHEST':'BOSS CHEST';$('chestDesc').textContent=isGreed?'All options give a buff with a cost.':'Rewards match the defeated boss rank: '+rank.toUpperCase()+'.';cardsInto('chestCards',chooseRandom(pool,3),rank,afterReward);refreshRewardLock()}
+function bomb(){if(mode!=='run'||bombs<=0||bombTimer>0)return;bombs--;bombTimer=bombWait;let rad=205;foes.forEach(e=>{if(Math.hypot(e.x-p.x,e.y-p.y)<rad)e.hp-=damage*5+bombBonus});if(boss&&Math.hypot(boss.x-p.x,boss.y-p.y)<rad+boss.r)boss.hp-=damage*7+bombBonus;cleanFoes();burst(p.x,p.y,'#ffca66',50);ui()}
+function emp(){if(mode!=='run'||empTimer>0)return;empTimer=empWait;foes.forEach(e=>e.hp-=empDmg);if(boss)boss.hp-=empDmg;cleanFoes();burst(p.x,p.y,'#64eaff',55)}
+function takeHit(amount,inv){if(p.inv>0)return;if(shield>0){shieldSources.shift();shield=shieldSources.length;p.inv=55;burst(p.x,p.y,'#c6f9ff')}else{p.hp-=amount;p.inv=inv}}
+function allTargets(){return boss?[...foes,boss]:foes}
+function hit(b,target){target.hp-=b.dmg;b.hits.add(target);if(b.splash){for(const e of allTargets()){if(e!==target&&e.hp>0&&Math.hypot(e.x-target.x,e.y-target.y)<b.splash+e.r)e.hp-=b.dmg*.72}burst(target.x,target.y,'#ffb36c',24);b.dead=true;return}if(b.chain){let from=target,visited=new Set([target]);for(let i=0;i<b.chain;i++){let e=nearest(from.x,from.y,visited,150);if(!e)break;e.hp-=b.dmg*.65;visited.add(e);burst(e.x,e.y,'#8fe6ff',8);from=e}}if(b.pierce>0)b.pierce--;else b.dead=true}
+function segmentHits(x0,y0,x1,y1,e,r){let dx=x1-x0,dy=y1-y0,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((e.x-x0)*dx+(e.y-y0)*dy)/l)):0;return Math.hypot(x0+dx*t-e.x,y0+dy*t-e.y)<e.r+r?t:null}
+function update(dt){if(mode!=='run'){refreshRewardLock();return;}
+if(regen>0)p.hp=Math.min(maxhp,p.hp+regen*dt/60);
+let dx=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0),dy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0),n=Math.hypot(dx,dy)||1;p.x=Math.max(p.r,Math.min(W-p.r,p.x+dx/n*spd*dt));p.y=Math.max(p.r,Math.min(H-p.r,p.y+dy/n*spd*dt));
+tickBurst(dt);if(count('Sustained Fire')&&(mouse.down||keys[' ']))shoot(true);fire=Math.max(0,fire-dt);autoWait=Math.max(0,autoWait-dt);bombTimer=Math.max(0,bombTimer-dt);empTimer=Math.max(0,empTimer-dt);p.inv=Math.max(0,p.inv-dt);overdrive=Math.max(0,overdrive-dt);frost=Math.max(0,frost-dt);
+// Bosses suspend both spawning and advancement, in either game mode.
+if(!boss){
+ if(gameMode==='standard'){
+  if(!stageBossCleared&&!isBossStage()&&stageSpawned<stageQuota()){spawn+=dt;if(spawn>Math.max(22,54-wave*.28-spawnExtra*20)){spawnEnemy();spawn=0}}
+ }else{
+  waveTime+=dt;if(waveTime>850){runWaves++;account.waves++;wave++;highest=Math.max(highest,wave);save();waveTime=0;if(isBossStage())bossSpawn()}
+  if(!boss){spawn+=dt;if(spawn>Math.max(12,52-wave*1.2-spawnExtra*20)*difficultySpec().spawn){spawnEnemy();spawn=0}}
+ }
+}
+refreshEnemyHealth();
+const slow=frost>0?.5:1;
+for(const e of foes){
+ if(e.hp<=0)continue;
+ e.clock=(e.clock||0)+dt;let a=Math.atan2(p.y-e.y,p.x-e.x),dist=Math.hypot(p.x-e.x,p.y-e.y);
+ let mov=e.speed*slow;
+ if(e.kind===3)a+=Math.sin(e.clock*.065)*.55;
+ if(e.kind===5&&Math.floor(e.clock/65)%3===0)mov*=1.42;
+ if(e.kind===4&&wave>=7){
+  if(dist<150)mov*=.30;e.attack=(e.attack||0)+dt;
+  if(e.attack>Math.max(100,180-wave*.55)&&dist<340&&dist>35){e.attack=0;red.push({x:e.x,y:e.y,vx:Math.cos(a)*2.3*difficultySpec().speed,vy:Math.sin(a)*2.3*difficultySpec().speed,r:5,damage:4+wave*.055})}
+ }
+ e.x+=Math.cos(a)*mov*dt;e.y+=Math.sin(a)*mov*dt;
+ if(Math.hypot(p.x-e.x,p.y-e.y)<p.r+e.r)takeHit((5+Math.min(12,wave*.15))*difficultySpec().hit,35)
+}
+const currentAim=aimAngle();
+for(const b of shots){steerHoming(b,currentAim);let ox=b.x,oy=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;let collisions=[];for(const e of allTargets()){if(e.hp<=0||b.hits.has(e))continue;let t=segmentHits(ox,oy,b.x,b.y,e,b.r);if(t!==null)collisions.push({e,t})}collisions.sort((a,b)=>a.t-b.t);for(const {e} of collisions){if(b.dead)break;if(e.hp>0)hit(b,e)}}
+shots=shots.filter(b=>!b.dead&&b.x>-25&&b.x<W+25&&b.y>-25&&b.y<H+25);cleanFoes();
+let bossDefeated=false;
+if(boss){if(boss.hp<=0){bossRewardRank=boss.rank;burst(boss.x,boss.y,'#ffe17a',65);boss=null;red=[];score+=100;runBosses++;account.bosses++;save();bossDefeated=true;if(gameMode==='standard')stageBossCleared=true}else{boss.t+=dt;boss.fire+=dt;if(boss.fire>Math.max(30,58-wave*.19)*difficultySpec().spawn){boss.fire=0;let count=(Math.floor(boss.t/58)%2===0?12:5)+Math.min(7,Math.floor(wave/14));for(let i=0;i<count;i++){let a=2*Math.PI*i/count+boss.t*.025;red.push({x:boss.x,y:boss.y,vx:Math.cos(a)*3.1,vy:Math.sin(a)*3.1,r:7})}if(count<12){let a=Math.atan2(p.y-boss.y,p.x-boss.x);for(let j=-1;j<=1;j++){let q=a+j*.25;red.push({x:boss.x,y:boss.y,vx:Math.cos(q)*5,vy:Math.sin(q)*5,r:8})}}}}}
+for(const b of red){b.x+=b.vx*dt*slow;b.y+=b.vy*dt*slow;if(Math.hypot(b.x-p.x,b.y-p.y)<p.r+b.r&&p.inv<=0){takeHit((b.damage||12+Math.min(12,wave*.12))*difficultySpec().hit,40);b.dead=true}}red=red.filter(b=>!b.dead&&b.x>-30&&b.x<W+30&&b.y>-30&&b.y<H+30);
+// Energy only is globally attracted by a boss; rare perks stay where they fell.
+for(let i=orbs.length-1;i>=0;i--){let o=orbs[i],d=Math.hypot(o.x-p.x,o.y-p.y);if(o.type==='xp'){if(boss)o.attracted=true;if(o.attracted||d<p.r+magnet){const step=Math.min(d,(o.attracted?Math.max(7,d*.045):Math.max(3,d*.055))*dt);if(d>0){o.x+=(p.x-o.x)/d*step;o.y+=(p.y-o.y)/d*step}}d=Math.hypot(o.x-p.x,o.y-p.y)}if(d<p.r+o.r+3){orbs.splice(i,1);if(o.type==='xp')xpGain();else{let perk=DROPS[o.type];perk.apply();dropCounts[o.type]=(dropCounts[o.type]||0)+1;burst(p.x,p.y,perk.color,18)}}}
+for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.t-=dt}fx=fx.filter(f=>f.t>0);ui();
+if(p.hp<=0){finishRun();return}if(bossDefeated){show('bossReward');return}if(gameMode==='standard'&&!boss&&!isBossStage()&&stageSpawned>=stageQuota()&&foes.length===0)advanceCampaign();if(!runEnded&&pendingUpgrades>0){rerolls=1;lastOffer=[];levelChoice()}
+}
+function draw(){
+g.clearRect(0,0,W,H);g.fillStyle=gameMode==='standard'?'hsl('+((wave*37)%360)+',38%,8%)':'#091722';g.fillRect(0,0,W,H);g.strokeStyle=gameMode==='standard'?'hsla('+((wave*37)%360)+',45%,40%,0.2)':'#12313a';g.lineWidth=1;for(let x=0;x<W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+drawHomingCone();
+for(const o of orbs){const d=DROPS[o.type];g.fillStyle=d.color;g.shadowBlur=13;g.shadowColor=d.color;if(o.type==='xp'){g.beginPath();g.moveTo(o.x,o.y-6);g.lineTo(o.x+6,o.y);g.lineTo(o.x,o.y+6);g.lineTo(o.x-6,o.y);g.closePath();g.fill()}else{g.fillStyle='#112532';g.strokeStyle=d.color;g.lineWidth=2;g.beginPath();g.arc(o.x,o.y,o.r,0,Math.PI*2);g.fill();g.stroke();g.fillStyle=d.color;g.font='bold 16px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(d.icon,o.x,o.y+1);g.textBaseline='alphabetic'}g.shadowBlur=0}
+for(const b of shots){g.fillStyle=b.splash?'#ffb46a':b.chain?'#83eaff':'#d5fff8';g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill()}
+for(const b of red){g.fillStyle='#ff334f';g.shadowBlur=14;g.shadowColor='#ff1739';g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill();g.shadowBlur=0}
+for(const e of foes){
+ g.save();g.translate(e.x,e.y);g.fillStyle=e.col;g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.2;g.beginPath();
+ const kind=e.kind||0,r=e.r;
+ if(kind===0)g.arc(0,0,r,0,Math.PI*2);
+ else if(kind===2)g.rect(-r*.77,-r*.77,r*1.54,r*1.54);
+ else{const sides=kind===1?3:kind===3?4:kind===4?6:10;for(let i=0;i<sides;i++){const a=i*2*Math.PI/sides+(e.variant||0)*.13,rr=kind===5&&i%2?r*.61:r;if(i===0)g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);else g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath()}
+ g.fill();g.stroke();if(gameMode==='standard'&&wave>10){g.strokeStyle='rgba(7,16,24,.5)';g.beginPath();g.arc(0,0,r*.65,0,Math.PI*2);g.stroke()}
+ g.fillStyle='#071018';g.font='bold 13px system-ui';g.textAlign='center';g.fillText(Math.max(1,Math.ceil(e.hp/(damage*runHead.power))),0,4);g.restore();
+}
+if(boss){g.fillStyle=gameMode==='standard'?'hsl('+((wave*47)%360)+',78%,51%)':'#ec3658';g.shadowBlur=24;g.shadowColor=g.fillStyle;g.beginPath();if(gameMode==='standard'){const sides=6+wave%5;for(let i=0;i<sides;i++){let a=i*2*Math.PI/sides+wave*.09;let r=boss.r*(i%2?.88:1);if(i===0)g.moveTo(boss.x+Math.cos(a)*r,boss.y+Math.sin(a)*r);else g.lineTo(boss.x+Math.cos(a)*r,boss.y+Math.sin(a)*r)}g.closePath()}else g.arc(boss.x,boss.y,boss.r,0,7);g.fill();g.shadowBlur=0;g.fillStyle='white';g.textAlign='center';g.font='bold 16px system-ui';g.fillText('BOSS',boss.x,boss.y+5);g.fillStyle='#48121d';g.fillRect(boss.x-55,boss.y-52,110,8);g.fillStyle='#ff5a70';g.fillRect(boss.x-55,boss.y-52,110*Math.max(0,boss.hp/boss.max),8)}
+for(const f of fx){g.globalAlpha=Math.max(0,f.t/30);g.fillStyle=f.col;g.beginPath();g.arc(f.x,f.y,3,0,7);g.fill();g.globalAlpha=1}
+const col=(SKINS.find(s=>s[0]===skin)||SKINS[0])[4],a=Math.atan2(mouse.y-p.y,mouse.x-p.x);g.save();g.translate(p.x,p.y);g.rotate(a);g.fillStyle=col;g.shadowBlur=18;g.shadowColor=col;g.beginPath();
+switch(runHead.id){case'scatter':g.rect(-13,-13,25,26);break;case'repeater':g.moveTo(15,0);g.lineTo(4,14);g.lineTo(-12,11);g.lineTo(-15,0);g.lineTo(-12,-11);g.lineTo(4,-14);g.closePath();break;case'sniper':g.ellipse(0,0,17,10,0,0,7);break;case'rocket':g.rect(-14,-14,27,28);break;case'arc':g.moveTo(15,0);g.lineTo(0,15);g.lineTo(-15,0);g.lineTo(0,-15);g.closePath();break;case'rail':g.ellipse(0,0,16,11,0,0,7);break;case'nova':for(let i=0;i<8;i++){let v=i*Math.PI/4,r=i%2?11:17;if(i===0)g.moveTo(r,0);else g.lineTo(Math.cos(v)*r,Math.sin(v)*r)}g.closePath();break;default:g.arc(0,0,p.r,0,7)}
+g.fill();g.shadowBlur=0;g.strokeStyle=COLORS[runHead.rank];g.lineWidth=3;g.stroke();g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();if(runHead.id==='scatter'||runHead.id==='nova'){g.moveTo(7,-6);g.lineTo(22,-6);g.moveTo(7,6);g.lineTo(22,6)}else{g.moveTo(0,0);g.lineTo(runHead.id==='sniper'||runHead.id==='rail'?28:20,0)}g.stroke();g.restore();
+if(skin==='phantom'||skin==='solar'){g.fillStyle=col;g.beginPath();g.moveTo(p.x-10,p.y-7);g.lineTo(p.x-13,p.y-23);g.lineTo(p.x-1,p.y-13);g.closePath();g.fill();g.beginPath();g.moveTo(p.x+10,p.y-7);g.lineTo(p.x+13,p.y-23);g.lineTo(p.x+1,p.y-13);g.closePath();g.fill()}
+if(shield>0){g.strokeStyle='#c9faff';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,p.r+9,0,Math.PI*2);g.stroke();g.fillStyle='#c9faff';g.font='bold 12px system-ui';g.textAlign='center';g.fillText('+'+shield,p.x,p.y-26)}
+g.fillStyle='#b4d2d7';g.font='13px system-ui';g.textAlign='left';g.fillText(runHead.name.toUpperCase()+' · BOMB Q '+(bombTimer>0?Math.ceil(bombTimer/60)+'s':bombs+' ready')+'   EMP E '+(empTimer>0?Math.ceil(empTimer/60)+'s':'READY'),14,22);
+if(boss){g.fillStyle='#ffce75';g.textAlign='right';g.fillText('BOSS ENCOUNTER · ENERGY MAGNET ACTIVE',W-14,22)}else if(gameMode==='standard'){g.fillStyle='#bddde2';g.textAlign='right';g.fillText(zoneName().toUpperCase()+' · STAGE '+wave+' / 100 · '+Math.max(0,stageQuota()-stageSpawned+foes.length)+' LEFT',W-14,22)}else{g.textAlign='right';g.fillText('ENDLESS · '+difficultySpec().name.toUpperCase(),W-14,22)}
+let effects=[];if(count('Sustained Fire'))effects.push('✧ SUSTAINED FIRE');if(overdrive>0)effects.push('ϟ OVERDRIVE '+Math.ceil(overdrive/60)+'s');if(frost>0)effects.push('❄ CRYO '+Math.ceil(frost/60)+'s');if(effects.length){g.textAlign='left';g.fillStyle='#b8daff';g.fillText(effects.join('    '),14,H-14)}
+}
+function loop(t){const dt=Math.max(0,Math.min(2,(t-last)/16.67||1));last=t;update(dt);draw();requestAnimationFrame(loop)}
+function profileHTML(){const a=accountInfo();return '<div class="profile"><div class="row"><strong>ACCOUNT LEVEL '+a.lv+'</strong><span>'+a.remaining+' / '+a.need+' XP</span></div><div class="bar"><div style="width:'+100*a.remaining/a.need+'%"></div></div><div class="row"><span>Kills <b>'+account.kills+'</b></span><span>Bosses <b>'+account.bosses+'</b></span><span>Waves cleared <b>'+account.waves+'</b></span><span>Credits <b>'+bank+'</b></span></div></div>'}
+function headIcon(h){return '<span class="headIcon '+h.rank+'">'+h.icon+'</span>'}
+function weaponStats(h){const rounds=h.burstCount||1;return h.power+' dmg'+(h.pellets>1?' × '+h.pellets:'')+(rounds>1?' · '+rounds+' rounds/burst · '+(60*rounds/h.interval).toFixed(1)+' rounds/s':' · '+(60/h.interval).toFixed(1)+' shots/s')}
+function menu(){show('menu');$('profile').innerHTML=profileHTML();const h=headBy(account.head);$('headSelect').innerHTML='<div class="headSelect"><div class="left">'+headIcon(h)+'<div><b>'+h.name+'</b> <span class="tag '+h.rank+'">'+h.rank.toUpperCase()+'</span><br><small>'+h.type+' · '+weaponStats(h)+'</small></div></div><button id="chooseHead">CHANGE HEAD</button></div>';$('chooseHead').onclick=loadout}
+function headCard(h,extra){return headIcon(h)+'<span class="tag '+h.rank+'">'+h.rank.toUpperCase()+'</span><b>'+h.name+' — '+h.type+'</b><small>'+weaponStats(h)+'</small><small>'+h.desc+'</small><small>'+extra+'</small>'}
+function loadout(){show('loadout');const box=$('loadoutCards');box.innerHTML='';for(const h of HEADS){const unlocked=account.owned.includes(h.id),b=document.createElement('button');b.className='card '+h.rank+(account.head===h.id?' selected':'');b.innerHTML=headCard(h,account.head===h.id?'EQUIPPED':unlocked?'SELECT':'LOCKED · Level '+h.unlock+' · '+h.cost+' credits');b.disabled=!unlocked;b.onclick=()=>{if(!account.owned.includes(h.id))return;account.head=h.id;save();menu()};box.appendChild(b)}}
+function openShop(back='menu'){shopBack=back;shopTab='heads';$('shopNotice').textContent='';show('shop');shopDraw()}
+function shopDraw(){const a=accountInfo();$('shopProfile').innerHTML=profileHTML();$('headsTab').classList.toggle('active',shopTab==='heads');$('skinsTab').classList.toggle('active',shopTab==='skins');const box=$('shopCards');box.innerHTML='';
+if(shopTab==='heads'){for(const h of HEADS){const has=account.owned.includes(h.id),locked=a.lv<h.unlock,poor=bank<h.cost,b=document.createElement('button');b.className='card '+h.rank+(has&&account.head===h.id?' selected':'');b.innerHTML=headCard(h,has?(account.head===h.id?'EQUIPPED':'EQUIP'):locked?'LOCKED · Requires level '+h.unlock+' · '+h.cost+' credits':poor?'Requires '+h.cost+' credits · Level requirement met':'BUY · '+h.cost+' credits · Level '+h.unlock);b.disabled=(!has&&(locked||poor));b.onclick=()=>{if(!account.owned.includes(h.id)){if(accountInfo().lv<h.unlock||bank<h.cost)return;bank-=h.cost;account.owned.push(h.id);$('shopNotice').textContent=h.name+' purchased and equipped.'}else $('shopNotice').textContent=h.name+' equipped.';account.head=h.id;save();shopDraw()};box.appendChild(b)}}else{for(const s of SKINS){let b=document.createElement('button'),has=ownedSkins.includes(s[0]);b.className='card '+s[2]+(skin===s[0]?' selected':'');b.innerHTML='<span class="tag '+s[2]+'">'+s[2].toUpperCase()+'</span><span class="skinDot" style="background:'+s[4]+'"></span><b>'+s[1]+'</b><small>'+(has?(skin===s[0]?'EQUIPPED':'EQUIP'):s[3]+' wave credits')+'</small>';b.disabled=!has&&bank<s[3];b.onclick=()=>{if(!ownedSkins.includes(s[0])){if(bank<s[3])return;bank-=s[3];ownedSkins.push(s[0])}skin=s[0];save();shopDraw()};box.appendChild(b)}}
+}
+function upgradeRank(name){if(name==='Rarity Key')return RANKS[Math.min(3,rarity)];for(const [rank,items] of Object.entries(U))if(items.some(o=>o[0]===name))return rank==='greed'?'red':rank;return 'gray'}
+function guideDraw(){show('guide');for(const [id,v] of [['guideDrops','drops'],['guideUpgrades','upgrades'],['guideHeads','heads']])$(id).classList.toggle('active',guideTab===v);const box=$('guideContent');if(guideTab==='drops'){box.innerHTML='<p class="muted">Energy is drawn toward you during boss fights. All other drops stay on the ground until you walk over them. Standard contains 100 consecutive stages; Endless has four difficulty settings and no final wave.</p>'+Object.entries(DROPS).map(([id,d])=>'<div class="legendRow"><span class="legendIcon" style="color:'+d.color+'">'+d.icon+'</span><div><b>'+d.name+'</b> <span class="tag '+d.rank+'">'+d.rank.toUpperCase()+'</span><small>'+d.desc+(d.chance?' · '+(d.chance*100).toFixed(d.chance<.002?2:1)+'% per enemy kill':' · Dropped by every regular enemy')+'</small></div></div>').join('')}
+else if(guideTab==='upgrades'){box.innerHTML='<p class="muted">Collect energy to level up. Each choice increases the corresponding power-up level by one. Rarity Keys unlock stronger choices. Boss chests match boss rarity or offer Greed upgrades. Each energy level-up includes one free reroll. Prismatic Shards alone unlock a 5% chance of Sustained Fire in future level-up choices. The shard unlock lasts for this run, not future runs.</p>'+Object.entries(U).map(([r,list])=>'<h3 class="section"><span class="tag '+(r==='greed'?'red':r)+'">'+r.toUpperCase()+'</span></h3><div class="guideGrid">'+list.map(o=>'<div class="card '+(r==='greed'?'red':r)+'"><b>'+o[0]+'</b><small>'+o[1]+'</small></div>').join('')+'</div>').join('')+'<div class="section"><b>Rarity Key</b><p class="muted">Unlocks the next rarity for normal level-up rewards, up to purple. May appear as a bonus choice when leveling up.</p></div>'}
+else{box.innerHTML='<p class="muted">Account XP: 1 per regular kill, 35 per boss defeated, 8 per completed wave. The first account level needs 50 XP; each next level costs 25 more XP. Unlock requirements gate shop purchases; all heads are permanently owned after purchase.</p><div class="guideGrid">'+HEADS.map(h=>'<div class="card '+h.rank+'">'+headCard(h,'Account level '+h.unlock+' · '+(h.cost?h.cost+' credits':'Free starter'))+'</div>').join('')+'</div>'}}
+function inventory(from){inventoryBack=from;show('inventory');const data=[['Head',runHead.name],['Damage / pellet',(damage*runHead.power).toFixed(2)],[runHead.burstCount?'Manual bursts / sec':'Manual shots / sec',(60/shotInterval()).toFixed(2)],['Rounds / trigger',runHead.burstCount||1],['Hold fire',count('Sustained Fire')?(60/shotInterval(true)).toFixed(2)+(runHead.burstCount?' bursts/s':' shots/s'):'Locked'],['Prismatic',prismUnlocked?'Discovered':'Locked'],['Max HP',maxhp],['Bomb capacity',bombMax],['EMP damage',empDmg],['Shield charges',shield],['Energy magnet',magnet+' px'],['Projectiles / shot',runHead.pellets+extraPellets],['Crit chance',Math.round(critChance*100)+'%'],['HP regen',regen.toFixed(1)+'/s'],['Overdrive',Math.ceil(overdrive/60)+'s'],['Cryo Field',Math.ceil(frost/60)+'s'],['Rarity',RANK_NAMES[rarity]]];const stats='<div class="statgrid">'+data.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>';
+let upgrades=Object.entries(upgradeLevels).map(([name,count])=>{let r=upgradeRank(name),o=Object.values(U).flat().find(o=>o[0]===name);return '<div class="card '+r+'"><span class="tag '+r+'">LEVEL '+count+'</span><b>'+name+'</b><small>' +(o?o[1]:'Higher rarity upgrade choices')+'</small><button class="inventoryRemove danger" data-remove="'+name+'">REMOVE '+(count>1?'ONE LEVEL':'PERK')+'</button></div>'}).join('');
+let drops=Object.entries(dropCounts).map(([id,count])=>'<div class="legendRow"><span class="legendIcon" style="color:'+DROPS[id].color+'">'+DROPS[id].icon+'</span><div><b>'+DROPS[id].name+'</b><small>Picked up '+count+' time'+(count===1?'':'s')+'</small></div></div>').join('');
+$('inventoryContent').innerHTML=stats+'<h3 class="section">Acquired power-ups</h3>'+(upgrades?'<div class="cards">'+upgrades+'</div>':'<p class="empty">No level-up or chest power-ups acquired yet.</p>')+'<h3 class="section">Rare perks collected</h3>'+(drops||'<p class="empty">No rare perks collected yet.</p>')+'<div class="actions" id="activeDrops"></div>';
+ if($('inventoryContent').querySelectorAll)for(const b of $('inventoryContent').querySelectorAll('[data-remove]'))b.onclick=()=>{const name=b.dataset.remove;if(confirm('Remove one level of '+name+'? No rewards or refunds.')){removeUpgrade(name);inventory(inventoryBack)}};
+ const active=$('activeDrops');
+ for(const [label,enabled,action] of [['Discard dropped shields',shieldSources.includes('Shield drop'),()=>{shieldSources=shieldSources.filter(x=>x!=='Shield drop');shield=shieldSources.length}],['Discard Overdrive',overdrive>0,()=>overdrive=0],['Discard Cryo Field',frost>0,()=>frost=0],['Remove one Power Core',coreBonus>0,()=>{coreBonus--;recomputeStats()}]])if(enabled){let b=document.createElement('button');b.className='danger';b.textContent=label;b.onclick=()=>{if(confirm(label+' for nothing in return?')){action();ui();inventory(inventoryBack)}};active.appendChild(b)}
+}
+function chooseMode(){show('modeSelect');$('campaignBest').textContent='Best: '+account.campaignBest+' / 100 cleared'}
+window.lastLightChooseMode=chooseMode;
+function chooseDifficulty(){show('difficulty');const box=$('difficultyCards');box.innerHTML='';for(const [id,d] of Object.entries(DIFFICULTIES)){let b=document.createElement('button');b.className='card modeCard '+({easy:'gray',normal:'green',hard:'blue',extreme:'purple'}[id]);b.innerHTML='<strong>'+d.name+'</strong><small>'+d.desc+'</small><span class="pill">Best wave: '+posInt(account.endlessBest[id])+'</span>';b.onclick=()=>startRun('endless',id);box.appendChild(b)}}
+window.lastLightChooseDifficulty=chooseDifficulty;
+function startRun(kind,setting='normal'){gameMode=kind;difficulty=setting;reset();run()}
+window.lastLightStartRun=startRun;
+function finishRun(victory=false){
+ if(runEnded)return;runEnded=true;highest=Math.max(highest,wave);
+ if(gameMode==='endless')account.endlessBest[difficulty]=Math.max(posInt(account.endlessBest[difficulty]),wave);
+ bank+=wave;save();show('over');$('overTitle').textContent=victory?'CAMPAIGN COMPLETE!':'RUN OVER';
+ $('final').textContent=(gameMode==='standard'?'Standard · Stage ':'Endless '+difficultySpec().name+' · Wave ')+wave+' · Run level '+level+' · Score '+score+' · '+runKills+' kills · '+runBosses+' bosses · '+runWaves+' '+(gameMode==='standard'?'stages':'waves')+' cleared. You earned '+wave+' wave credits.';$('overProfile').innerHTML=profileHTML();ui()
+}
+function pointer(e){let r=c.getBoundingClientRect();mouse.x=(e.clientX-r.left)*W/r.width;mouse.y=(e.clientY-r.top)*H/r.height}
+function togglePause(){if(mode==='run')show('pause');else if(mode==='pause')run();else if(mode==='inventory'){if(inventoryBack==='pause')show('pause');else run()}}
+window.addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)&&mode==='run')e.preventDefault();if(k==='Escape'||k==='p'){if(!e.repeat)togglePause();return}if(k==='i'){if(!e.repeat){if(mode==='run'||mode==='pause')inventory(mode);else if(mode==='inventory')togglePause()}return}if(mode!=='run')return;if(k===' '&&!e.repeat&&!keys[k])shoot();keys[k]=true;if(!e.repeat&&k==='q')bomb();if(!e.repeat&&k==='e')emp()});
+window.addEventListener('keyup',e=>keys[e.key.length===1?e.key.toLowerCase():e.key]=false);
+const mobileDirKeys={up:'w',down:'s',left:'a',right:'d'};
+document.querySelectorAll('[data-dir]').forEach(btn=>{
+ const dir=btn.dataset.dir,key=mobileDirKeys[dir];
+ const release=()=>{keys[key]=false;btn.classList.remove('selected')};
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;btn.classList.add('selected');try{btn.setPointerCapture(e.pointerId)}catch(_){}});
+ btn.addEventListener('pointerup',release);btn.addEventListener('pointercancel',release);btn.addEventListener('lostpointercapture',release);
+});
+$('mobileFire').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='run')shoot()});
+$('mobileBomb').onclick=()=>{if(mode==='run')bomb()};
+$('mobileEmp').onclick=()=>{if(mode==='run')emp()};
+window.addEventListener('blur',()=>{keys={};mouse.down=false;if(mode==='run')show('pause')});c.addEventListener('pointermove',pointer);c.addEventListener('pointerdown',e=>{if(mode==='run'&&(e.button===0||e.pointerType==='touch')){pointer(e);shoot();mouse.down=true}});window.addEventListener('pointerup',()=>mouse.down=false);window.addEventListener('pointercancel',()=>mouse.down=false);
+$('start').onclick=chooseMode;$('closeMode').onclick=menu;$('standardMode').onclick=()=>startRun('standard');$('endlessMode').onclick=chooseDifficulty;$('backDifficulty').onclick=chooseMode;$('reroll').onclick=rerollChoice;$('openShop').onclick=()=>openShop();$('closeShop').onclick=()=>shopBack==='loadout'?loadout():menu();$('headsTab').onclick=()=>{shopTab='heads';$('shopNotice').textContent='';shopDraw()};$('skinsTab').onclick=()=>{shopTab='skins';$('shopNotice').textContent='';shopDraw()};$('closeLoadout').onclick=menu;$('loadoutShop').onclick=()=>openShop('loadout');$('openGuide').onclick=()=>{guideTab='drops';guideDraw()};$('closeGuide').onclick=menu;for(const [id,tab] of [['guideDrops','drops'],['guideUpgrades','upgrades'],['guideHeads','heads']])$(id).onclick=()=>{guideTab=tab;guideDraw()};$('normal').onclick=()=>bossChest(false);$('greed').onclick=()=>bossChest(true);$('pauseBtn').onclick=()=>{if(mode==='run')show('pause')};$('inventoryBtn').onclick=()=>{if(mode==='run')inventory('run')};$('resume').onclick=run;$('pauseInventory').onclick=()=>inventory('pause');$('closeInventory').onclick=()=>inventoryBack==='pause'?show('pause'):run();$('inventoryResume').onclick=run;$('endRun').onclick=()=>{if(confirm('End this run and collect your wave credits?'))finishRun()};$('backMenu').onclick=menu;
+reset();menu();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+// Mobile Safari fallback: handle menu navigation at document level so it still
+// works if an embedded button handler is swallowed by the host web view.
+(function(){
+  document.addEventListener('click', function(ev){
+    var button = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+    if (!button) return;
+    var id = button.id;
+    var action = null;
+    if (id === 'start') action = function(){ window.lastLightChooseMode(); };
+    else if (id === 'standardMode') action = function(){ window.lastLightStartRun('standard'); };
+    else if (id === 'endlessMode') action = function(){ window.lastLightChooseDifficulty(); };
+    if (!action) return;
+    ev.preventDefault(); ev.stopPropagation();
+    if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+    try { action(); } catch (err) {
+      var menu = document.getElementById('menu');
+      if (menu) { menu.style.display = 'grid'; var note = menu.querySelector('.mobile-error');
+        if (!note) { note = document.createElement('p'); note.className = 'notice mobile-error'; menu.querySelector('.panel').appendChild(note); }
+        note.textContent = 'Could not start the game. Please reload this page and try again.'; }
+      console.error('LAST LIGHT menu action failed:', err);
+    }
+  }, true);
+})();
+</script>
+</body></html>
